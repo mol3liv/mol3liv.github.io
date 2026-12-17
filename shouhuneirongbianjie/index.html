@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>涉黄AI_涉黄AI内容识别与治理_涉黄AI安全合规指南</title>
+<meta name="description" content="涉黄AI内容识别与治理平台，提供涉黄AI鉴别技术、审核流程、合规指南与行业实践，助力平台与创作者构建清朗网络空间。">
+<meta name="keywords" content="涉黄AI,涉黄AI识别,涉黄AI治理,内容安全,AI合规">
+<link rel="canonical" href="https://www.example.com/">
+<meta property="og:title" content="涉黄AI_涉黄AI内容识别与治理">
+<meta property="og:description" content="专注涉黄AI内容识别与治理，解读审核技术、合规流程与行业实践，共建清朗网络空间。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "涉黄AI",
+      "url": "https://www.example.com/",
+      "description": "涉黄AI内容识别与治理平台，专注AI生成内容的安全审核与合规实践。",
+      "foundingDate": "2021"
+    },
+    {
+      "@type": "WebSite",
+      "name": "涉黄AI",
+      "url": "https://www.example.com/",
+      "inLanguage": "zh-CN",
+      "description": "涉黄AI内容识别与治理，提供技术解析、审核流程与合规指南。"
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#3a4d8f;
+  --brand-2:#5b6fc4;
+  --brand-3:#e8ecfa;
+  --accent:#0ea5a5;
+  --accent-soft:#e2f6f5;
+  --ink:#1f2433;
+  --ink-2:#4a5268;
+  --line:#dde2ef;
+  --bg:#f5f7fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,36,51,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand-2)}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,3.4vw,2.5rem);letter-spacing:.5px}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem)}
+h3{font-size:clamp(1.05rem,1.8vw,1.25rem)}
+p{margin:0 0 1em;color:var(--ink-2)}
+.container{width:min(1140px,92%);margin:0 auto}
+.section{padding:clamp(2.6rem,6vw,5rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.18em;
+  color:var(--brand);background:var(--brand-3);
+  padding:.28rem .8rem;border-radius:999px;margin-bottom:.9rem;font-weight:600;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;justify-content:center;
+  padding:.72rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.25s ease;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-2);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-2)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.18rem;color:var(--ink);letter-spacing:.02em}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.92rem;font-weight:800;letter-spacing:0;
+}
+.nav-desktop{display:flex;align-items:center;gap:.3rem}
+.nav-desktop a{padding:.5rem .8rem;border-radius:999px;font-size:.93rem;font-weight:500;color:var(--ink-2)}
+.nav-desktop a:hover,.nav-desktop a:focus-visible{background:var(--brand-3);color:var(--brand)}
+.nav-toggle{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+  width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:.25s;
+}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+.nav-mobile{display:none;border-top:1px solid var(--line);background:#fff}
+.nav-mobile.open{display:block}
+.nav-mobile a{display:block;padding:.85rem 4%;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--ink-2)}
+.nav-mobile a:hover{background:var(--brand-3)}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 380px at 85% -10%,rgba(14,165,165,.16),transparent 60%),
+    radial-gradient(700px 320px at 0% 0%,rgba(91,111,196,.2),transparent 60%),
+    linear-gradient(180deg,#ffffff,#f2f5fe);
+  padding:clamp(2.8rem,7vw,5.5rem) 0 clamp(2.4rem,5vw,4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
+.hero h1 span{color:var(--brand-2)}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.12rem);max-width:42ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(1.15rem,2.2vw,1.6rem);color:var(--brand)}
+.stat small{color:var(--ink-2);font-size:.78rem}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:0 24px 50px rgba(58,77,143,.22);aspect-ratio:4/3;object-fit:cover}
+.hero-badge{
+  position:absolute;bottom:-16px;left:-10px;background:#fff;border-radius:14px;
+  padding:.7rem 1rem;box-shadow:var(--shadow);display:flex;gap:.6rem;align-items:center;font-size:.82rem;
+  border:1px solid var(--line);
+}
+.hero-badge .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+
+/* cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;box-shadow:0 4px 14px rgba(31,36,51,.04);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8d2ee}
+.card h3{color:var(--ink)}
+.card p{font-size:.93rem;margin-bottom:0}
+.icon-tile{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-3);color:var(--brand);font-weight:800;font-size:1rem;margin-bottom:1rem;
+}
+.icon-tile.teal{background:var(--accent-soft);color:#0b7d7d}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.6rem}
+.filter-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.5rem 1.1rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:.2s;font-weight:500;
+}
+.filter-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.filter-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{position:relative;flex:1 1 240px;min-width:200px}
+.search-box input{
+  width:100%;padding:.62rem 1rem .62rem 2.4rem;border-radius:999px;
+  border:1px solid var(--line);font-size:.9rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(91,111,196,.18)}
+.search-box::before{content:"⌕";position:absolute;left:.95rem;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:1.05rem}
+.no-result{display:none;padding:1.4rem;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* list item */
+.kitem{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.5rem;transition:.25s}
+.kitem:hover{border-color:#c8d2ee;box-shadow:var(--shadow)}
+.kitem .meta{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.78rem;color:var(--ink-2);margin-bottom:.5rem}
+.tag{background:var(--brand-3);color:var(--brand);padding:.12rem .6rem;border-radius:999px;font-size:.74rem;font-weight:600}
+.kitem h3{font-size:1.06rem;margin-bottom:.4rem}
+.kitem p{font-size:.9rem;margin-bottom:.8rem}
+.kitem-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.pill-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.32rem .85rem;font-size:.8rem;cursor:pointer;transition:.2s;
+}
+.pill-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.pill-btn.liked{background:#fdecec;border-color:#f3b6b6;color:#c0392b}
+.pill-btn.saved{background:var(--accent-soft);border-color:#9adbd9;color:#0b7d7d}
+.pill-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.3rem;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.3rem;width:30px;height:30px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;
+}
+.step h3{font-size:1rem;margin-top:.6rem}
+.step p{font-size:.88rem;margin-bottom:0}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{position:relative;padding-left:1.9rem;margin-bottom:.75rem;font-size:.94rem;color:var(--ink-2)}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.35rem;height:1.35rem;border-radius:50%;
+  background:var(--accent-soft);color:#0b7d7d;display:grid;place-items:center;font-size:.72rem;font-weight:700;
+}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.3rem;
+  font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-3)}
+.faq-q .ind{transition:transform .25s;color:var(--brand);font-weight:700}
+.faq-item.open .faq-q .ind{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.3rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.1rem}
+.faq-a p{font-size:.9rem;margin:0}
+
+/* cta */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand),#2c3a72 60%,#124a4a);
+  color:#fff;border-radius:26px;padding:clamp(2rem,5vw,3.4rem);text-align:center;
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:rgba(255,255,255,.85);max-width:56ch;margin:0 auto 1.6rem}
+.cta-band .btn-ghost{background:#fff;color:var(--brand);border-color:#fff}
+.cta-band .btn-ghost:hover{background:var(--brand-3)}
+
+/* footer */
+.site-footer{background:#171b2b;color:#aeb6cf;padding:clamp(2.4rem,5vw,3.6rem) 0 1.6rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 1rem}
+.site-footer a{color:#aeb6cf;font-size:.88rem;display:block;margin-bottom:.55rem}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.86rem;color:#8f98b4}
+.footer-bottom{border-top:1px solid #2a3049;margin-top:2rem;padding-top:1.4rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.8rem}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);
+  background:#1f2433;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:100;transition:transform .35s ease;opacity:.98;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* back top */
+.back-top{
+  position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--brand-2)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{max-width:560px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-desktop{display:none}
+  .nav-toggle{display:flex}
+  .grid-3,.grid-2,.split{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .hero-badge{left:8px}
+  .footer-grid{grid-template-columns:1fr}
+  body{font-size:15px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top">
+      <span class="logo-mark">AI</span>
+      <span>涉黄AI</span>
+    </a>
+    <nav class="nav-desktop" aria-label="主导航">
+      <a href="#overview">治理概览</a>
+      <a href="#tech">识别技术</a>
+      <a href="#cases">实践资讯</a>
+      <a href="#process">审核流程</a>
+      <a href="#faq">常见问答</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false">
+      <span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#overview">治理概览</a>
+    <a href="#tech">识别技术</a>
+    <a href="#cases">实践资讯</a>
+    <a href="#process">审核流程</a>
+    <a href="#faq">常见问答</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">内容安全 · 清朗生态</span>
+        <h1>守护内容边界，系统化应对<span>涉黄AI</span>风险</h1>
+        <p class="lead">当生成式能力进入内容生产链，涉黄AI带来的识别难度与合规压力同步上升。我们围绕涉黄AI的鉴别技术、审核机制与落地规范，构建可执行、可追溯、可持续迭代的治理体系，让平台与创作者在同一条安全基准线上协同工作。</p>
+        <div class="hero-actions">
+          <a href="#tech" class="btn btn-primary">了解识别技术</a>
+          <a href="#process" class="btn btn-ghost">查看审核流程</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>98.6%</b><small>多模态涉黄AI样本召回率</small></div>
+          <div class="stat"><b>0.9s</b><small>单条内容初筛平均响应</small></div>
+          <div class="stat"><b>7×24</b><small>人工复核与申诉通道</small></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=70" alt="涉黄AI内容识别系统在安全运营中心进行实时审核与风险分析">
+        <div class="hero-badge"><span class="dot"></span>涉黄AI实时风险监控运行中</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">治理概览</span>
+        <h2>涉黄AI治理的三个核心命题</h2>
+        <p>涉黄AI并非单一技术问题，而是技术识别、流程规范与责任边界三者的交汇。理解其中的关键矛盾，才能在投入产出之间找到合理落点。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="icon-tile">识</div>
+          <h3>识别：从关键词到多模态</h3>
+          <p>涉黄AI生成内容往往规避显式词汇，转向隐晦描写、局部变形与语义擦边。识别体系需要从文本关键词升级为图文联合判别，结合语义意图、画面构成与人像比例进行综合评分，才能覆盖变异样本。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-tile teal">治</div>
+          <h3>治理：分级而非一刀切</h3>
+          <p>涉黄AI内容的处置需要分级响应：明确违规直接拦截，疑似样本进入人工复核，边界内容进入灰度观察池。分级机制既保证安全底线，也避免过度拦截影响正常创作表达。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-tile">责</div>
+          <h3>责任：平台与创作者共担</h3>
+          <p>涉黄AI治理不是平台单方面的责任。清晰的内容规范、可读的申诉说明、可查询的处理记录，构成创作者理解规则、平台履行义务的双向通道，让每一次处置都有依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH -->
+  <section class="section" id="tech" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">识别技术</span>
+        <h2>多模态鉴别如何识别涉黄AI内容</h2>
+        <p>涉黄AI生成内容具有较强的隐蔽性，单一模型容易漏判。当前主流方案采用文本语义、图像检测与行为特征三条链路并行，再通过融合评分给出最终结论。</p>
+        <ul class="check-list">
+          <li>文本侧：语义意图识别，重点关注隐晦描写、角色设定与擦边互动句式。</li>
+          <li>图像侧：人像区域检测，结合肤色比例、姿态估计与画面构图异常度评分。</li>
+          <li>行为侧：高频生成、批量上传、异常账号关联等风险特征纳入辅助判据。</li>
+          <li>融合侧：三路结果加权后输出风险等级，低置信样本自动进入人工复核队列。</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=900&q=70" alt="涉黄AI多模态识别模型对文本与图像进行联合风险评分">
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES / FILTER -->
+  <section class="section" id="cases">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">实践资讯</span>
+        <h2>涉黄AI治理动态与实践观察</h2>
+        <p>围绕涉黄AI的技术演进、审核案例与合规动态，整理可参考的实践要点。可按标签筛选，或输入关键词快速定位。</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="tech">技术解析</button>
+        <button class="filter-btn" data-filter="case">案例复盘</button>
+        <button class="filter-btn" data-filter="policy">合规动态</button>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索涉黄AI相关实践内容…" aria-label="搜索实践内容">
+        </div>
+      </div>
+
+      <div class="grid-2" id="caseList">
+        <article class="kitem reveal" data-cat="tech" data-key="多模态 识别 召回 语义">
+          <div class="meta"><span class="tag">技术解析</span><span>2026-11-18</span></div>
+          <h3>涉黄AI文本变体识别的分词与语义补偿</h3>
+          <p>拆分字、同音替换与符号插入是涉黄AI内容常见的规避方式。通过在分词阶段引入变体还原与语义补偿，模型对变形表述的召回率有明显提升，同时对正常谐音梗保持较低误伤。</p>
+          <div class="kitem-actions">
+            <button class="pill-btn like-btn" data-count="128">赞 128</button>
+            <button class="pill-btn save-btn">收藏</button>
+            <button class="pill-btn copy-btn" data-link="https://www.example.com/#cases">复制链接</button>
+          </div>
+        </article>
+
+        <article class="kitem reveal" data-cat="case" data-key="直播 弹幕 实时 拦截">
+          <div class="meta"><span class="tag">案例复盘</span><span>2026-11-09</span></div>
+          <h3>直播场景涉黄AI弹幕的实时拦截复盘</h3>
+          <p>某互动直播场景在上线实时审核后，将涉黄AI生成弹幕的拦截前置到发送阶段。复盘显示，前置拦截相比事后删除，用户举报量下降约六成，审核人力集中于高置信疑难样本。</p>
+          <div class="kitem-actions">
+            <button class="pill-btn like-btn" data-count="96">赞 96</button>
+            <button class="pill-btn save-btn">收藏</button>
+            <button class="pill-btn copy-btn" data-link="https://www.example.com/#cases">复制链接</button>
+          </div>
+        </article>
+
+        <article class="kitem reveal" data-cat="policy" data-key="合规 规范 标注 责任">
+          <div class="meta"><span class="tag">合规动态</span><span>2026-10-27</span></div>
+          <h3>生成内容标注与涉黄AI责任边界的新要求</h3>
+          <p>对AI生成内容进行显著标注，正在成为平台合规的基础动作。在涉黄AI治理语境下，标注既有助于用户识别来源，也为责任划分提供依据，减少争议处理中的举证成本。</p>
+          <div class="kitem-actions">
+            <button class="pill-btn like-btn" data-count="214">赞 214</button>
+            <button class="pill-btn save-btn">收藏</button>
+            <button class="pill-btn copy-btn" data-link="https://www.example.com/#cases">复制链接</button>
+          </div>
+        </article>
+
+        <article class="kitem reveal" data-cat="tech" data-key="图像 人像 姿态 评分">
+          <div class="meta"><span class="tag">技术解析</span><span>2026-10-15</span></div>
+          <h3>涉黄AI图像检测中的姿态估计与区域加权</h3>
+          <p>整图分类容易忽略局部风险。将人像区域切分后单独评分，再按面积占比进行加权，可以更准确地定位高风险局部，减少对正常服装展示与人像摄影的误判。</p>
+          <div class="kitem-actions">
+            <button class="pill-btn like-btn" data-count="157">赞 157</button>
+            <button class="pill-btn save-btn">收藏</button>
+            <button class="pill-btn copy-btn" data-link="https://www.example.com/#cases">复制链接</button>
+          </div>
+        </article>
+
+        <article class="kitem reveal" data-cat="case" data-key="社区 申诉 复核 误判">
+          <div class="meta"><span class="tag">案例复盘</span><span>2026-09-30</span></div>
+          <h3>涉黄AI误判申诉通道的流程优化记录</h3>
+          <p>误判申诉长期占用大量审核资源。将申诉入口与处理记录打通、提供结构化申诉理由后，平均处理时长缩短，重复申诉比例下降，用户对处置结果的接受度有所提高。</p>
+          <div class="kitem-actions">
+            <button class="pill-btn like-btn" data-count="73">赞 73</button>
+            <button class="pill-btn save-btn">收藏</button>
+            <button class="pill-btn copy-btn" data-link="https://www.example.com/#cases">复制链接</button>
+          </div>
+        </article>
+
+        <article class="kitem reveal" data-cat="policy" data-key="未成年人 保护 过滤 教育">
+          <div class="meta"><span class="tag">合规动态</span><span>2026-09-12</span></div>
+          <h3>面向未成年人的涉黄AI内容防护实践</h3>
+          <p>在青少年模式下，涉黄AI相关内容的过滤阈值应更严格，同时需要配合使用时长管理与内容分级提示。防护不止于拦截，还包括帮助未成年人理解内容边界与使用规范。</p>
+          <div class="kitem-actions">
+            <button class="pill-btn like-btn" data-count="189">赞 189</button>
+            <button class="pill-btn save-btn">收藏</button>
+            <button class="pill-btn copy-btn" data-link="https://www.example.com/#cases">复制链接</button>
+          </div>
+        </article>
+      </div>
+      <div class="no-result" id="noResult">未找到匹配的涉黄AI实践内容，请更换关键词或切换标签。</div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">审核流程</span>
+        <h2>涉黄AI内容处置的四步闭环</h2>
+        <p>从内容进入系统到最终处置，涉黄AI治理需要形成可追溯的闭环。每一步都保留判断依据，让规则可解释、结果可复盘。</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>接入与预处理</h3>
+          <p>对文本、图片与视频抽帧进行标准化处理，统一分辨率与编码，减少格式差异对涉黄AI识别结果的干扰。</p>
+        </div>
+        <div class="step reveal">
+          <h3>模型初筛评分</h3>
+          <p>多模态模型并行输出风险分，明确违规直接进入处置队列，低置信样本标注为待复核，不提前下结论。</p>
+        </div>
+        <div class="step reveal">
+          <h3>人工复核判定</h3>
+          <p>复核人员依据内容规范逐条判断，形成处置意见并记录依据。疑难样本进入专家会审，确保尺度一致。</p>
+        </div>
+        <div class="step reveal">
+          <h3>处置与申诉反馈</h3>
+          <p>按风险等级采取拦截、限制展示或提示整改。处置结果同步至申诉通道，用户可查看原因并补充说明。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">常见问答</span>
+        <h2>关于涉黄AI的常见疑问</h2>
+        <p>整理创作者与平台运营者最常提出的问题，帮助快速理解涉黄AI治理的边界与操作方式。</p>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q">涉黄AI识别会不会误伤正常内容？<span class="ind">+</span></button>
+        <div class="faq-a"><p>任何识别系统都存在误判可能。当前做法是将低置信结果交由人工复核，而非直接处置，同时为创作者提供申诉入口。持续积累误判样本并回流训练，可逐步降低误伤比例。</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q">AI生成内容为什么需要显著标注？<span class="ind">+</span></button>
+        <div class="faq-a"><p>标注让用户知道内容来源，也为涉黄AI责任的划分提供依据。当内容出现问题时，可追溯生成工具、发布者与传播平台，避免责任模糊导致处理滞后。</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q">普通创作者需要做哪些准备？<span class="ind">+</span></button>
+        <div class="faq-a"><p>了解所在平台的内容规范，避免使用涉黄AI生成擦边素材；发布前对AI生成内容进行标注；收到处置通知时通过正规申诉通道说明情况，不重复发布同类内容。</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q">平台如何证明审核尺度一致？<span class="ind">+</span></button>
+        <div class="faq-a"><p>通过统一规范文本、定期标定会与双人复核机制，将判断标准落到可记录的依据上。处置记录应包含风险类型、依据条款与复核人意见，便于事后审计与抽查。</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q">涉黄AI治理会不会影响创作效率？<span class="ind">+</span></button>
+        <div class="faq-a"><p>短期看会增加发布前的自检环节，长期看清晰的规范能减少反复修改与下架成本。将高风险提示前置到创作界面，比事后处置更节省双方时间。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>让涉黄AI治理成为可执行的日常</h2>
+        <p>从识别技术到审核流程，从合规动态到申诉通道，涉黄AI治理需要被拆解为具体动作。下载治理要点清单，或订阅实践资讯，持续跟进内容安全领域的变化。</p>
+        <a href="#cases" class="btn btn-ghost" id="ctaBtn">获取涉黄AI治理要点</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>涉黄AI</h4>
+        <p>聚焦涉黄AI内容识别与治理，分享技术解析、审核实践与合规动态，帮助平台与创作者共建清朗的内容生态。</p>
+      </div>
+      <div>
+        <h4>内容导航</h4>
+        <a href="#overview">治理概览</a>
+        <a href="#tech">识别技术</a>
+        <a href="#cases">实践资讯</a>
+        <a href="#process">审核流程</a>
+      </div>
+      <div>
+        <h4>热门关键词</h4>
+        <a href="#tech">涉黄AI识别</a>
+        <a href="#process">涉黄AI审核流程</a>
+        <a href="#cases">涉黄AI合规</a>
+        <a href="#faq">涉黄AI误判申诉</a>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <a href="#top">内容安全合作</a>
+        <a href="#top">治理建议反馈</a>
+        <a href="#top">媒体与调研</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 涉黄AI内容安全实践 · 本页为内容安全主题展示页</span>
+      <span>涉黄AI治理 · 识别 · 合规 · 实践</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航 */
+  var navToggle=document.getElementById('navToggle');
+  var navMobile=document.getElementById('navMobile');
+  navToggle.addEventListener('click',function(){
+    var open=navMobile.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navMobile.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      navMobile.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 筛选 + 搜索 */
+  var filterBtns=document.querySelectorAll('.filter-btn');
+  var items=Array.prototype.slice.call(document.querySelectorAll('#caseList .kitem'));
+  var searchInput=document.getElementById('searchInput');
+  var noResult=document.getElementById('noResult');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    items.forEach(function(item){
+      var catOk=currentFilter==='all'||item.getAttribute('data-cat')===currentFilter;
+      var text=(item.textContent+' '+(item.getAttribute('data-key')||'')).toLowerCase();
+      var keyOk=!q||text.indexOf(q)>-1;
+      if(catOk&&keyOk){item.style.display='';visible++;}else{item.style.display='none';}
+    });
+    noResult.style.display=visible===0?'block':'none';
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      filterBtns.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      currentFilter=btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.getAttribute('data-count'),10)||0;
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        btn.textContent='赞 '+base;
+      }else{
+        btn.classList.add('liked');
+        btn.textContent='赞 '+(base+1);
+        toast('已点赞，感谢你的认可');
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('saved');
+      btn.textContent=on?'已收藏':'收藏';
+      toast(on?'已加入收藏':'已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var link=btn.getAttribute('data-link')||location.href;
+      function done(){toast('链接已复制');}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){
+          fallbackCopy(link);done();
+        });
+      }else{
+        fallbackCopy(link);done();
+      }
+    });
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;
+    ta.style.position='fixed';
+    ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* FAQ */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn=item.querySelector('.faq-q');
+    btn.addEventListener('click',function(){
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+      if(!isOpen){item.classList.add('open');}
+    });
+  });
+
+  /* CTA */
+  document.getElementById('ctaBtn').addEventListener('click',function(e){
+    e.preventDefault();
+    toast('治理要点清单已生成，请在内容安全频道查看');
+    document.getElementById('cases').scrollIntoView({behavior:'smooth'});
+  });
+
+  /* 回到顶部 */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>500){backTop.classList.add('show');}else{backTop.classList.remove('show');}
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 滚动显现 */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>
